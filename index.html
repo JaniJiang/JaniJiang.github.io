@@ -4,204 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jani Jiang</title>
-<meta name="claude:search" content="A personal academic homepage for an AI master's student, in the style of a researcher's bio site. It has a short bio, research papers, work experience, projects, education and contact links, opening on an illustrated road-and-agent-graph scene. Also known as a personal website, academic portfolio or bio page.">
+<meta name="claude:search" content="A personal academic homepage for an AI master's student, laid out like a researcher's bio site. A left sidebar holds a round profile photo, name, affiliation and contact links; the main column has a welcome bio, research papers, work experience, projects and education. Also known as a personal website, academic portfolio or bio page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1220);--ink:light-dark(#141824,#e8ebf4);--mute:light-dark(#5a6072,#9aa1b5);--blue:light-dark(#2337d6,#7f8cff);--band:light-dark(#2337d6,#141c4a);--coral:#ff6a4d;--line:light-dark(#e3e6ef,#252b40);--panel:light-dark(#f3f5fb,#151a2c)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#3d4144,#d9dde2);--head:light-dark(#2b2f33,#f1f3f5);--mute:light-dark(#6b7177,#9aa1a9);--link:light-dark(#2f7fb5,#6fb6e6);--line:light-dark(#eceef0,#262b31);--soft:light-dark(#f5f7f9,#181c21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
-a{color:var(--blue);text-underline-offset:3px}
-.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--head);line-height:1.15;margin:0}
+a{color:var(--link);text-underline-offset:3px}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:var(--band);color:#fff}
-nav .wrap{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px)}
-nav b{font-family:Newsreader,Georgia,serif;font-size:20px;font-weight:600;margin-right:auto;white-space:nowrap}
-nav .links{display:flex;gap:18px}
-nav a{color:#fff;text-decoration:none;opacity:.85;font-size:15px;padding:10px 0;white-space:nowrap}
-nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:1160px;margin:0 auto;padding:14px max(4vw,16px);display:flex;gap:28px;align-items:center}
+.top b{color:var(--head);font-size:20px;font-weight:700;margin-right:auto;white-space:nowrap}
+.top nav{display:flex;gap:24px;overflow-x:auto}
+.top nav a{color:var(--head);text-decoration:none;font-size:17px;padding:8px 0;white-space:nowrap;flex:none}
+.top nav a:hover,.top nav a:focus-visible{color:var(--link)}
 </style>
-<nav><div class="wrap"><b>Jani Jiang</b><div class="links scroll"><a href="#about">About</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
+<div class="top"><div class="in"><b>Jani Jiang / Page</b><nav><a href="#research">Research</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a></nav></div></div>
 
 <style>
-.hero{background:var(--band);color:#fff}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
-.hero h1{font-size:clamp(40px,6vw,64px)}
-.hero h1{margin-bottom:18px}
-.hero p{font-size:17px;max-width:34em;margin:0 0 14px;color:#e6e9ff}
-.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
-.hero .tags span{border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;background:#fff;color:#1a2a9e;font-weight:600;text-decoration:none}
-.btns a.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
-.btns a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.hero svg{width:100%;height:auto;display:block;border-radius:14px}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.page{max-width:1160px;margin:0 auto;padding:40px max(4vw,16px) 56px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px}
+aside{position:sticky;top:96px;align-self:start}
+.ph{width:220px;aspect-ratio:1;border-radius:50%;padding:6px;border:1px solid var(--line);margin-bottom:22px}
+.ph img,.ph div{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#2f6ea3;color:#fff;font-size:64px;font-weight:600}
+aside h1{font-size:28px;margin-bottom:8px}
+aside .tag{color:var(--ink);margin:0 0 20px;font-size:16px}
+aside ul{list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:16px}
+aside li{display:flex;gap:12px;align-items:center}
+aside svg{width:18px;height:18px;flex:none;fill:var(--head)}
+aside li a{color:var(--ink);text-decoration:none}
+aside li a:hover,aside li a:focus-visible{color:var(--link);text-decoration:underline}
+@media(max-width:820px){.page{grid-template-columns:minmax(0,1fr);gap:32px}aside{position:static;display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;align-items:start}.ph{width:120px;grid-row:span 3;margin:0}.ph div{font-size:36px}aside ul{grid-column:1/-1;margin-top:12px}}
 </style>
-<header class="hero band" id="about"><div class="wrap">
-  <div>
-    <h1>Jani Jiang</h1>
-    <p>I'm an M.S. in Artificial Intelligence student at Carnegie Mellon University (through Dec 2027). I work where LLM agents meet the real world: evaluating agents, attributing why they fail, and building the systems around them, from in-car assistants to L4 autonomous delivery vehicles.</p>
-    <p>Before CMU I studied economics and mathematics at NYU, built data pipelines in Dallas, and worked on LLM agents at Bairong and Li Auto and on simulation evaluation at Neolix.</p>
-    <div class="tags"><span>LLM agents</span><span>Agent evaluation</span><span>Error attribution</span><span>Autonomous driving</span><span>Embodied AI</span></div>
-    <div class="btns"><a href="mailto:siyuj0670@gmail.com">Email me</a><a class="ghost" href="https://github.com/JaniJiang">GitHub</a><a class="ghost" href="#research">Research</a></div>
-  </div>
-  <svg viewBox="0 0 560 420" role="img" aria-label="Illustration: an autonomous delivery vehicle on a road at dusk, with an agent's tool-call graph overhead and one failed step flagged">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3fe0"/><stop offset="1" stop-color="#ff9a7a"/></linearGradient>
-      <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f45"/><stop offset="1" stop-color="#14172a"/></linearGradient>
-      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9def0"/></linearGradient>
-    </defs>
-    <rect width="560" height="420" fill="url(#sky)"/>
-    <circle cx="430" cy="250" r="54" fill="#ffd2b8" opacity=".9"/>
-    <path d="M0 262 C80 236 140 250 210 240 C290 228 360 246 440 236 C500 228 540 238 560 234 V300 H0Z" fill="#6f7fd8" opacity=".55"/>
-    <path d="M0 282 C90 262 170 276 250 266 C340 256 420 272 560 260 V310 H0Z" fill="#4250b8" opacity=".8"/>
-    <g fill="#2d3896">
-      <rect x="40" y="226" width="26" height="62"/><rect x="72" y="208" width="34" height="80"/><rect x="112" y="238" width="22" height="50"/>
-      <rect x="470" y="218" width="30" height="72"/><rect x="506" y="232" width="24" height="58"/>
-    </g>
-    <path d="M0 300 H560 V420 H0Z" fill="url(#road)"/>
-    <path d="M0 300 H560" stroke="#ffb59f" stroke-width="2" opacity=".6"/>
-    <g fill="#fff" opacity=".75"><rect x="20" y="356" width="46" height="6" rx="3"/><rect x="110" y="356" width="46" height="6" rx="3"/><rect x="200" y="356" width="46" height="6" rx="3"/><rect x="380" y="356" width="46" height="6" rx="3"/><rect x="470" y="356" width="46" height="6" rx="3"/></g>
-    <ellipse cx="300" cy="352" rx="98" ry="10" fill="#000" opacity=".35"/>
-    <g>
-      <path d="M210 340 V286 Q210 262 236 262 H336 Q378 262 390 296 V340 Z" fill="url(#body)"/>
-      <path d="M336 262 Q378 262 390 296 V340 H362 V280 Q362 262 336 262Z" fill="#c3c9e2"/>
-      <rect x="224" y="276" width="70" height="34" rx="6" fill="#26307a"/>
-      <path d="M346 276 H360 Q376 278 382 300 H346Z" fill="#26307a"/>
-      <rect x="296" y="246" width="18" height="16" rx="3" fill="#e9ecf8"/><circle cx="305" cy="244" r="6" fill="#ff6a4d"/>
-      <rect x="224" y="318" width="44" height="6" rx="3" fill="#ff6a4d"/>
-      <circle cx="244" cy="342" r="15" fill="#151827"/><circle cx="244" cy="342" r="6" fill="#8b93b8"/>
-      <circle cx="356" cy="342" r="15" fill="#151827"/><circle cx="356" cy="342" r="6" fill="#8b93b8"/>
-      <path d="M390 312 L470 300 L470 324Z" fill="#fff1c9" opacity=".45"/>
-    </g>
-    <g stroke="#ffffff" stroke-width="2" opacity=".85" fill="none">
-      <path d="M90 92 L190 56 L290 98 L390 60 L480 104"/><path d="M190 56 L210 150"/><path d="M290 98 L300 190 L305 236" stroke-dasharray="4 6"/><path d="M390 60 L400 150"/>
-    </g>
-    <g font-family="Inter,system-ui,sans-serif" font-size="13" fill="#fff">
-      <circle cx="90" cy="92" r="9" fill="#fff"/><text x="62" y="122">query</text>
-      <circle cx="190" cy="56" r="9" fill="#fff"/><text x="160" y="40">skill</text>
-      <circle cx="210" cy="150" r="7" fill="#c9d0ff"/><text x="222" y="155">tool</text>
-      <circle cx="290" cy="98" r="9" fill="#fff"/><text x="244" y="84">plan</text>
-      <circle cx="390" cy="60" r="11" fill="#ff6a4d"/><text x="346" y="36" font-weight="600">wrong parameter</text>
-      <circle cx="400" cy="150" r="7" fill="#c9d0ff"/><text x="412" y="155">retry</text>
-      <circle cx="480" cy="104" r="9" fill="#fff"/><text x="458" y="134">answer</text>
-    </g>
-  </svg>
-</div></header>
+<div class="page">
+<aside>
+  <div class="ph"><img src="photo.jpg" alt="Jani Jiang" width="220" height="220"></div>
+  <h1>Jani Jiang</h1>
+  <p class="tag">M.S. in AI at CMU · LLM agents and evaluation</p>
+  <ul>
+    <li><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Pittsburgh, PA</li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 2 2 7v2h20V7L12 2zM4 11v7h3v-7H4zm6.5 0v7h3v-7h-3zM17 11v7h3v-7h-3zM2 20v2h20v-2H2z"/></svg>Carnegie Mellon University</li>
+    <li><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg><a href="mailto:siyuj0670@gmail.com">siyuj0670@gmail.com</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg><a href="https://github.com/JaniJiang">GitHub</a></li>
+  </ul>
+</aside>
 
+<main>
 <style>
-section h2{font-size:clamp(30px,4vw,42px);margin-bottom:22px}
-.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
-.paper{background:var(--panel);border-radius:14px;padding:22px 24px}
-.paper .venue{color:var(--coral);font-weight:600;font-size:14px}
-.paper h3{font-size:24px;margin:6px 0 8px}
-.paper .au{color:var(--mute);font-size:15px;margin:0 0 10px}
-.paper p{margin:0 0 12px}
+main section{padding-top:8px;margin-bottom:48px}
+main h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:24px}
+.intro p{margin:0 0 18px;max-width:42em}
+.intro h2{margin-bottom:28px}
+.paper{border-left:3px solid var(--link);padding:4px 0 4px 18px;margin-bottom:28px}
+.paper h3{font-size:20px;margin-bottom:4px}
+.meta{color:var(--mute);font-size:15px;margin-bottom:8px}
+.paper p,.item p{margin:0 0 8px;max-width:42em}
+.item{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .when{color:var(--mute);font-size:15px;padding-top:2px}
+.item h3{font-size:19px}
+.item .org{color:var(--link);font-size:15px;font-weight:500;margin:2px 0 6px}
+@media(max-width:600px){.item{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
-<section class="band" id="research"><div class="wrap">
+<section class="intro">
+  <h2>Hi! Welcome to Jani's page</h2>
+  <p>I am an M.S. in Artificial Intelligence student at <a href="https://www.cmu.edu">Carnegie Mellon University</a>, graduating in December 2027.</p>
+  <p>I work where LLM agents meet the real world: evaluating agents, attributing why they fail, and building the systems around them, from in-car assistants to L4 autonomous delivery vehicles. Before CMU, I studied economics and mathematics at <a href="https://www.nyu.edu">New York University</a>, built data pipelines in Dallas, and worked on LLM agents at Bairong and Li Auto and on simulation evaluation at Neolix.</p>
+  <p>My research interests include agent evaluation, LLM-as-judge methods, multi-agent safety, and evaluation for autonomous driving and embodied AI.</p>
+</section>
+
+<section id="research">
   <h2>Research</h2>
-  <div class="papers">
-    <article class="paper">
-      <div class="venue">Apart Research Sprint · Nov 2026 · First author</div>
-      <h3>Silent Corrections: What Accuracy-Only Evals Miss When Agents Meet Stale Facts</h3>
-      <p class="au"><b>Jani Jiang</b>, Chenrui Li</p>
-      <p>A 45-task benchmark of stale facts planted in agents' system prompts and skill files. Across 538 replies from 4 open-weight models, every model acted on the correct value 93–100% of the time, yet told the operator about the conflict anywhere from 0% to 98%. LLM-as-judge scoring was validated against human labels (κ = 0.88).</p>
-      <a href="https://github.com/JaniJiang/silent-corrections">Code on GitHub</a>
-    </article>
-    <article class="paper">
-      <div class="venue">Apart Research Hackathon · Nov 2026</div>
-      <h3>Hierarchical Contagion: Verification, Not Hierarchy, Stops Deception</h3>
-      <p class="au">Co-author</p>
-      <p>A three-agent LLM deception sandbox and analysis pipeline: about 700 trials across 4 models, tested with Fisher exact tests. Being the leader did not protect an agent, while a single optional evidence check cut deception from 60% to 3%.</p>
-      <a href="https://github.com/JaniJiang/agent-deception-sandbox">Code on GitHub</a>
-    </article>
+  <div class="paper">
+    <h3>Silent Corrections: What Accuracy-Only Evals Miss When Agents Meet Stale Facts</h3>
+    <div class="meta"><b>Jani Jiang</b>, Chenrui Li · Apart Research Sprint, Nov 2026 · First author</div>
+    <p>A 45-task benchmark of stale facts planted in agents' system prompts and skill files. Across 538 replies from 4 open-weight models, every model acted on the correct value 93–100% of the time, yet told the operator about the conflict anywhere from 0% to 98%. LLM-as-judge scoring was validated against human labels (κ = 0.88).</p>
+    <a href="https://github.com/JaniJiang/silent-corrections">Code</a>
   </div>
-</div></section>
+  <div class="paper">
+    <h3>Hierarchical Contagion: Verification, Not Hierarchy, Stops Deception</h3>
+    <div class="meta">Apart Research Hackathon, Nov 2026 · Co-author</div>
+    <p>A three-agent LLM deception sandbox and analysis pipeline: about 700 trials across 4 models, tested with Fisher exact tests. Being the leader did not protect an agent, while a single optional evidence check cut deception from 60% to 3%.</p>
+    <a href="https://github.com/JaniJiang/agent-deception-sandbox">Code</a>
+  </div>
+</section>
 
-<style>
-#experience{background:var(--panel)}
-.jobs{display:grid;gap:0}
-.job{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:18px 0;border-top:1px solid var(--line)}
-.job:first-child{border-top:0}
-.job .when{color:var(--mute);font-size:15px;padding-top:3px}
-.job h3{font-size:22px}
-.job .org{color:var(--blue);font-weight:600;font-size:15px;margin:2px 0 6px}
-.job p{margin:0}
-@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr);gap:4px}}
-</style>
-<section class="band" id="experience"><div class="wrap">
+<section id="experience">
   <h2>Experience</h2>
-  <div class="jobs" id="jobs"></div>
-</div></section>
+  <div id="jobs"></div>
+</section>
 
-<style>
-.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
-.proj{border-top:3px solid var(--ink);padding-top:14px}
-.proj .big{font-family:Newsreader,Georgia,serif;font-size:40px;color:var(--coral);line-height:1}
-.proj h3{font-size:22px;margin:8px 0 6px}
-.proj p{margin:0 0 8px}
-</style>
-<section class="band" id="projects"><div class="wrap">
+<section id="projects">
   <h2>Projects</h2>
-  <div class="projs" id="projs"></div>
-</div></section>
+  <div id="projs"></div>
+</section>
 
-<style>
-#education{background:var(--band);color:#fff}
-#education h2{color:#fff}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
-.edu h3{font-size:26px}
-.edu .d{opacity:.85;margin:6px 0 0}
-.edu .y{font-family:Newsreader,Georgia,serif;font-size:44px;color:#ffb8a6;line-height:1;margin-bottom:8px}
-</style>
-<section class="band" id="education"><div class="wrap">
+<section id="education">
   <h2>Education</h2>
-  <div class="edu">
-    <div><div class="y">2027</div><h3>Carnegie Mellon University</h3><p class="d">M.S. in Artificial Intelligence · Sep 2026 – Dec 2027<br>Machine learning, deep learning, NLP, large-scale and multimodal ML, AI engineering</p></div>
-    <div><div class="y">2023</div><h3>New York University</h3><p class="d">B.S. in Economics &amp; Mathematics, concentration in finance modeling · 2019 – 2023<br>NYU Tandon Grant and NYU CAS Grant</p></div>
-  </div>
-</div></section>
+  <div class="item"><div class="when">2026 – 2027</div><div><h3>Carnegie Mellon University</h3><div class="org">M.S. in Artificial Intelligence</div><p>Machine learning, deep learning, NLP, large-scale and multimodal ML, AI engineering</p></div></div>
+  <div class="item"><div class="when">2019 – 2023</div><div><h3>New York University</h3><div class="org">B.S. in Economics &amp; Mathematics</div><p>Concentration in finance modeling · NYU Tandon Grant and NYU CAS Grant</p></div></div>
+</section>
+</main>
+</div>
 
 <style>
-#contact .wrap{display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
-#contact h2{margin:0 0 8px}
-#contact p{margin:0;color:var(--mute)}
-.cl{display:flex;flex-wrap:wrap;gap:10px}
-.cl a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500}
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center;padding:20px 16px}
 </style>
-<section class="band" id="contact"><div class="wrap">
-  <div><h2>Get in touch</h2><p>siyuj0670@gmail.com · Pittsburgh, PA</p></div>
-  <div class="cl"><a href="mailto:siyuj0670@gmail.com">Email</a><a href="https://github.com/JaniJiang">GitHub</a></div>
-</div></section>
-<footer class="band" style="padding-block:20px"><div class="wrap">© 2026 Jani Jiang</div></footer>
+<footer>© 2026 Jani Jiang</footer>
 
 <script>
 {
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jobs=[
  ["May – Aug 2026","Algorithm Engineer Intern","Neolix · Beijing","Closed-loop simulation and behavior-level evaluation for end-to-end and VLA autonomous driving. Led a 3-tier metric architecture over 8 scenario categories, 76 scenario sets and 20,000+ test cases for weekly regression of L4 delivery vehicles, plus release gating that attributes regressions to upstream perception, mapping and localization."],
  ["Sep 2025 – May 2026","LLM / Agent Algorithm Engineer Intern","Li Auto · Beijing","Built a production RAG service with p95 latency under 300 ms and +12% answer accuracy, a LoRA SFT framework that lifted function-call accuracy 9%, and a multi-model agent evaluation platform (10+ LLMs, 800+ tools) with an automated error-attribution loop."],
  ["Feb – Aug 2025","AI Engineer Intern","Bairong · Beijing","Built a fraud risk-scoring model over order sequences, and led InsightX, a weekly-report assistant adopted by 1,000+ employees that cut report prep time 90%."],
  ["Feb 2023 – Feb 2025","Data Operations Engineer","JobLogic-X · Dallas, TX","Built Azure Data Lake ingestion models and Power BI reporting that prevented $1M+ and $200K+ in annual revenue loss."]
 ];
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('jobs').innerHTML=jobs.map(([w,t,o,d])=>`<div class="job"><div class="when">${esc(w)}</div><div><h3>${esc(t)}</h3><div class="org">${esc(o)}</div><p>${esc(d)}</p></div></div>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(([w,t,o,d])=>`<div class="item"><div class="when">${esc(w)}</div><div><h3>${esc(t)}</h3><div class="org">${esc(o)}</div><p>${esc(d)}</p></div></div>`).join('');
 const projs=[
- ["Top 5","Housing Typology, Equity & Climate Matchmaker","AI for Housing Hackathon, Pittsburgh, 2026 (30+ teams). I built the data pipeline and three scoring models, from WPRDC and Census data to Pittsburgh zoning rules.","https://github.com/JaniJiang/housing-decision-support-tool"],
- ["2027","FrontierOR Challenge","Team Dual Bound, Main track: LLM agents that design optimization algorithms for operations research problems, scored against expert references.",""],
-  ["23","JJ Band","Founded a student band at NYU and grew it from 5 to 23 members; bandleader and arranger-producer on 8 original tracks.",""]
+ ["Sep 2026","Housing Typology, Equity & Climate Matchmaker","AI for Housing Hackathon · Top 5 of 30+ teams","Built the data pipeline and three scoring models, from WPRDC and Census data to Pittsburgh zoning rules, behind an interactive housing-equity map.","https://github.com/JaniJiang/housing-decision-support-tool"],
+ ["2026 – 2027","FrontierOR Challenge","Team Dual Bound · Main track","LLM agents that design optimization algorithms for operations research problems, scored against expert references.",""],
+ ["NYU","JJ Band","Founder, bandleader and arranger-producer","Founded a student band and grew it from 5 to 23 members, with 8 original tracks.",""]
 ];
-document.getElementById('projs').innerHTML=projs.map(([b,t,d,u])=>`<div class="proj"><div class="big">${esc(b)}</div><h3>${esc(t)}</h3><p>${esc(d)}</p>${u?`<a href="${esc(u)}">View on GitHub</a>`:''}</div>`).join('');
+document.getElementById('projs').innerHTML=projs.map(([w,t,o,d,u])=>`<div class="item"><div class="when">${esc(w)}</div><div><h3>${esc(t)}</h3><div class="org">${esc(o)}</div><p>${esc(d)}</p>${u?`<a href="${esc(u)}">Code</a>`:''}</div></div>`).join('');
 }
 </script>
 </body>
